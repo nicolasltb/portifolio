@@ -1,0 +1,9 @@
+node_modules
+dist
+*.local
+.DS_Store
+*:Zone.Identifier
+*.tsbuildinfo
+
+# Currículo com dados pessoais (telefone) — não publicar
+docs/

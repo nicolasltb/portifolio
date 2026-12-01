@@ -1,0 +1,187 @@
+/* Conteúdo do .md renderizado direto na página (sem janela) */
+
+.page {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 112px 24px 140px;
+}
+
+.page-path {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 28px;
+  padding: 5px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-soft);
+}
+.page-path::before {
+  content: '$ cat';
+  color: var(--accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .page {
+    animation: page-in 0.35s ease-out;
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+/* ---------- Tipografia ---------- */
+
+.markdown {
+  --soft: var(--text-soft);
+  --line: var(--border);
+
+  color: var(--text);
+  font-size: 17px;
+  line-height: 1.75;
+}
+
+.markdown > :first-child {
+  margin-top: 0;
+}
+.markdown > :last-child {
+  margin-bottom: 0;
+}
+
+.markdown h1 {
+  margin: 0 0 24px;
+  font-size: clamp(36px, 6vw, 52px);
+  line-height: 1.05;
+  letter-spacing: -0.045em;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.markdown h2 {
+  margin: 56px 0 14px;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.markdown h3 {
+  margin: 32px 0 6px;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.markdown p {
+  margin: 0 0 18px;
+  color: var(--soft);
+}
+
+.markdown strong {
+  color: var(--text);
+}
+
+.markdown a {
+  color: var(--text);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: rgba(52, 211, 153, 0.5);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+.markdown a:hover {
+  color: var(--accent);
+  text-decoration-color: currentColor;
+}
+
+.markdown ul,
+.markdown ol {
+  margin: 0 0 18px;
+  padding-left: 22px;
+  color: var(--soft);
+}
+.markdown li {
+  margin: 6px 0;
+}
+.markdown li::marker {
+  color: var(--accent);
+}
+
+.markdown blockquote {
+  margin: 0 0 18px;
+  padding: 14px 20px;
+  border: 1px solid var(--border);
+  border-left: 2px solid var(--accent);
+  border-radius: 0 10px 10px 0;
+  background: var(--surface);
+}
+.markdown blockquote p {
+  margin: 0;
+}
+
+.markdown code {
+  padding: 2px 7px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  font-family: var(--font-mono);
+  font-size: 0.84em;
+  color: var(--text);
+}
+
+.markdown pre {
+  margin: 0 0 18px;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  overflow-x: auto;
+}
+.markdown pre code {
+  padding: 0;
+  background: none;
+  color: #e6e6e6;
+}
+
+.markdown hr {
+  margin: 40px 0;
+  border: none;
+  border-top: 1px solid var(--line);
+}
+
+.markdown table {
+  width: 100%;
+  margin: 0 0 18px;
+  border-collapse: collapse;
+  font-size: 16px;
+}
+.markdown th,
+.markdown td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  color: var(--soft);
+}
+.markdown th {
+  color: var(--text);
+}
+
+.markdown img {
+  max-width: 100%;
+  border-radius: 12px;
+}
+
+@media (max-width: 860px) {
+  .page {
+    padding: 64px 20px 112px;
+  }
+  .markdown {
+    font-size: 16px;
+  }
+}
